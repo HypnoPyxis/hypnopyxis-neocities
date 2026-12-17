@@ -37,6 +37,8 @@ Generates the same output using only example configuration and public placeholde
 
 Run `npm test` to check the project. See [HYPNO_PROJECT.md](HYPNO_PROJECT.md) for the specification and [AGENTS.md](AGENTS.md) for contributor rules.
 
+The adult confirmation button stays synchronized with the checkbox when browsers restore form state on reload or history navigation. A restored check enables entry but does not accept the warning automatically.
+
 Sound is hidden and excluded from builds by default for Neocities free accounts. Set `soundAvailable` to `true` in an effects override only on hosting that accepts audio; playback remains opt-in.
 
 ## Optional Neocities deployment

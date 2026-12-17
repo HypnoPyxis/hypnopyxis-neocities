@@ -260,9 +260,14 @@ function initialize() {
   }
 
   function bindEntryEvents() {
-    $('#age-confirm').addEventListener('change', event => {
-      $('#enter').disabled = !event.target.checked;
-    });
+    const ageConfirmation = $('#age-confirm');
+    const enterButton = $('#enter');
+    const syncConfirmation = () => { enterButton.disabled = !ageConfirmation.checked; };
+    ageConfirmation.addEventListener('input', syncConfirmation);
+    ageConfirmation.addEventListener('change', syncConfirmation);
+    // Browsers may restore form controls after pageshow without firing change.
+    window.addEventListener('pageshow', () => window.setTimeout(syncConfirmation, 0));
+    syncConfirmation();
     $('#entry-form').addEventListener('submit', event => { event.preventDefault(); enter(); });
     $('#skip-intro').addEventListener('click', () => reveal());
     introSound?.addEventListener('click', () => { if (state === 'transitioning') playSound(); });
